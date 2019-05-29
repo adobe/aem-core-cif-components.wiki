@@ -5,6 +5,11 @@
 - [AEM-Magento Integration using Commerce Integration Framework Introduction](https://digitalu.adobe.com/content/Enablement/en/events.event.html/new_aem-magento_inte-jTa6.html)
 - [Video tutorial walk trough of the setup process](https://images-tv.adobe.com/mpcv3/c2f213a8-a219-4be7-b80b-3281b962394d_1558051150.1920x1080at3000_h264.mp4)
 
+## Setup & Configuration
+
+- [Basic setup](configuration)
+- [Multi store / site setup](configuration#multi-store--site-configuration)
+
 ## Get Involved
 
 - If anything is preventing you from being able to use a component, or if it has missing features or bugs, then please open an issue describing what you'd expect.
