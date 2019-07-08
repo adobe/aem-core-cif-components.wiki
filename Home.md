@@ -10,6 +10,10 @@
 - [Basic setup](configuration)
 - [Multi store / site setup](configuration#multi-store--site-configuration)
 
+## Development & Contribution
+
+- [Packing Clientlibs with Webpack](Packing-Clientlibs-with-Webpack)
+
 ## Get Involved
 
 - If anything is preventing you from being able to use a component, or if it has missing features or bugs, then please open an issue describing what you'd expect.
