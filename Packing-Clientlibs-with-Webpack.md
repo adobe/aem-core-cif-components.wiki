@@ -1,5 +1,30 @@
 ## Introduction
-To ensure compatibility of our components in a defined set of browsers, we decided to transpile our ES6 JavaScript code so it can be interpreted by older browsers. For defining a set of browsers we use `browserslist` and the list is defined in `ui.apps/package.json`. The actual transpiling is taken care of by `babel` which is invoked by `webpack`. You can find the configuration in `ui.apps/webpack.config.js`. Using `webpack` also allows us to use [JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules). 
+To ensure compatibility of our components in a defined set of browsers, we decided to transpile our ES6 JavaScript code so it can be interpreted by older browsers. 
+
+For defining a set of browsers we use [browserslist](https://github.com/browserslist/browserslist) and the list is defined in `ui.apps/package.json`. Our current browserslist query looks like this:
+```
+> 0.05%,
+not dead,
+not android 4.1,
+not android 4.2,
+not android 4.4,
+not android 4.4.3,
+not chrome 29,
+not chrome 43,
+not chrome 49,
+not chrome 54,
+not firefox 47,
+not firefox 48,
+not firefox 51,
+not firefox 52,
+not ios 8.1,
+not ios 9.3,
+not safari 5.1,
+not safari 9.1
+```
+You can try it out [here](https://browserl.ist/) to see the resulting list of supported browsers.
+
+The actual transpiling is taken care of by [babel](https://babeljs.io/) which is invoked by [webpack](https://webpack.js.org/). You can find the configuration in `ui.apps/webpack.config.js`. Using `webpack` also allows us to use [JavaScript modules](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules). 
 
 ## Clientlib Structure
 To simplify and unify our webpack configuration, all clientlibs should be structured in the same way. Please follow the following structure:
