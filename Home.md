@@ -3,7 +3,7 @@
 ## Get Started
 
 - [AEM-Magento Integration using Commerce Integration Framework Introduction](https://digitalu.adobe.com/content/Enablement/en/events.event.html/new_aem-magento_inte-jTa6.html)
-- [Video tutorial walk trough of the setup process](https://video.tv.adobe.com/v/27399/?quality=12)
+- [Video tutorial walk trough of the setup process](https://www.adobe.io/apis/experiencecloud/commerce-integration-framework/getting-started.html)
 
 ## Setup & Configuration
 
