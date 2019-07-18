@@ -8,7 +8,8 @@ The AEM CIF Core Components connect to a Magento via GraphQL that has to be conf
    - Look for _CIF GraphQL Client Configuration Factory_
    - Create a child configuration
      - Keep the `default` service identifier or set something custom. Make sure to use the same value in step 2) below.
-     - For _GraphQL Service URL_ enter the URL of your Magento GraphQL endpoint (usually `https://hostname/graphql`)
+     - For `GraphQL Service URL` enter the URL of your Magento GraphQL endpoint (usually `https://hostname/graphql`)
+     - With `Default HTTP method` you can define whether the underlying HTTP client will send GET or POST requests. Starting with version 2.3.2, Magento supports and can cache some GraphQL queries when using GET. The default method can be overriden in the Sling models, and should always be POST when using GraphQL mutations.
      - If you use this project together with the [AEM Commerce connector for Magento](https://github.com/adobe/commerce-cif-connector) this has to be configured only once.
 
 2. Link your AEM site with the GraphQL client instance
