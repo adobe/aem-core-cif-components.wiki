@@ -37,11 +37,13 @@ The AEM CIF Core Components can be used on multiple AEM site structures and the 
 
 3. Assign the Magento store (view) code to an AEM site
 
-   - Go to http://localhost:4502/crx/de/index.jsp
-   - Navigate to the page country node e.g. /content/venia/us/jcr:content _or_ the page language node e.g. /content/venia/us/en/jcr:content for the Venia sample page
-   - Add a property `cq:magentoStore` with the value of the Magento store view code (get it from the Magento Merchant UI)
+   - Go to AEM Sites console http://localhost:4502/sites.html/
+   - Navigate to the region or language root of your site structure e.g. /content/venia/us _or_  /content/venia/us/en for the Venia sample page
+   - Select the page and open page properties
+   - Select the Commerce tab
+   - Enter the Magento store view code of your Magento store (get it from the Magento Merchant UI) the site should be assigned
 
-Repeat step 3 for every AEM page you would like to assign to a dedicated store view.
+This config is inherit to sub pages and might be overwritten at sub page level. Repeat step 3 for every AEM page you would like to assign to a dedicated store view.
 
 ## Sanitizing Product Description HTML
 Our components sanitize HTML that is retrieved via GraphQL to prevent cross-site scripting (XSS) attacks.
