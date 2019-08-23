@@ -49,11 +49,11 @@ This config is inherit to sub pages and might be overwritten at sub page level. 
 
 The AEM CIF Core Components in combination with the reference project created by the [CIF Project Archetype](https://github.com/adobe/aem-cif-project-archetype) support the setup of multiple template pages for category and product detail pages. This allows authors to use individual template pages for dedicated categories or have specialized product detail pages for certain products they would like to promote.
 
-To use this feature AEM CIF Core Components provide a Servlet filter which is transparent on page URL generation and internally redirects page rendering to the specific category/product page if configured for the requested category/product or fall back to the default template.
+To use this feature, AEM CIF Core Components provide a Servlet filter which is transparent on page URL generation and internally redirects page rendering to the specific category/product page if configured for the requested category/product or fall back to the default template.
 
 The configuration consists of the following steps:
 
-1. Configure “CIF page filter configuration“ in OSGI console for your side structure. The filter must match the path of the default category & product pages of your site. Regex can be used, for example for the Venia demo: `/content/venia/.*?/(category-page|product-page)`
+1. Configure “CIF page filter configuration“ in OSGI console for your site structure. The filter must match the path of the default category & product pages of your site. Regex can be used, for example for the Venia demo: `/content/venia/.*?/(category-page|product-page)`
 
 2. Creates dedicated product pages as needed under the main default product page. Go to this page properties view and select the products for which this page will be used. Build up the product page template as based on your needs.
 
