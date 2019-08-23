@@ -9,6 +9,7 @@
 
 - [Basic setup](configuration)
 - [Multi store / site setup](configuration#multi-store--site-configuration)
+- [Multi catalog template pages setup](configuration#multi-catalog-page-template-configuration)
 
 ## Development & Contribution
 
