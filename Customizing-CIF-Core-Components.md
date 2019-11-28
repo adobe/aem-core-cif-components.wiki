@@ -98,7 +98,7 @@ Please refer to [Delegation Pattern for Sling Models](https://github.com/adobe/a
         @Self @Via(type = ResourceSuperType.class)
         private Product product;
 
-        private ProductRetriever productRetriever;
+        private AbstractProductRetriever productRetriever;
 
         @PostConstruct
         public void initModel() {
