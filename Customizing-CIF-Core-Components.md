@@ -119,10 +119,6 @@ Please refer to [Delegation Pattern for Sling Models](https://github.com/adobe/a
             return productRetriever.fetchProduct().getAsString("is_returnable");
         }
 
-        @Override public Boolean getFound() {
-            return product.getFound();
-        }
-
         /* ... Additional getters from interface ... */
     }
     ```
