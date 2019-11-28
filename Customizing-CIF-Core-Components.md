@@ -65,7 +65,13 @@ Please refer to [Delegation Pattern for Sling Models](https://github.com/adobe/a
     public interface MyProduct extends Product {
         // Extend the existing interface with the additional properties which you
         // want to expose to the HTL template.
+
+        // This property exists in the generated Magento GraphQL schema classes.
         public String getCreatedAt();
+
+        // You can also add properties which exist in the GraphQL schema of your Magento instance, 
+        // but were not added to the generated schema classes. You can find more information in 
+        // https://github.com/adobe/commerce-cif-magento-graphql/pull/8.
         public String isReturnable() throws SchemaViolationError;
     }
     ```
