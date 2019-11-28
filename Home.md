@@ -14,6 +14,7 @@
 
 ## Development & Contribution
 
+- [Customizing CIF Core Components](Customizing-CIF-Core-Components)
 - [Packing Clientlibs with Webpack](Packing-Clientlibs-with-Webpack)
 
 ## Get Involved
