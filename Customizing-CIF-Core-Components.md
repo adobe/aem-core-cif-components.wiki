@@ -1,4 +1,4 @@
-This document describes customization of CIF Core Components on the layers of Sling models and data retrieval via GraphQL. For all other customizations, please follow the patters described in [Customizing Core Components](https://docs.adobe.com/content/help/en/experience-manager-core-components/using/developing/customizing.html).
+This document describes the customization of CIF Core Components on the layers of Sling models and data retrieval via GraphQL. For all other customizations, please follow the patters described in [Customizing Core Components](https://docs.adobe.com/content/help/en/experience-manager-core-components/using/developing/customizing.html).
 
 
 ## Customization Cases
@@ -189,6 +189,3 @@ Please refer to [Delegation Pattern for Sling Models](https://github.com/adobe/a
         </form>
     </sly>
     ```
-
-
-
