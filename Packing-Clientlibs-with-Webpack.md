@@ -1,5 +1,5 @@
 ## Introduction
-To ensure compatibility of our components in a defined set of browsers, we decided to transpile our ES6 JavaScript code so it can be interpreted by older browsers. 
+To ensure the compatibility of our components in a defined set of browsers, we decided to transpile our ES6 JavaScript code so it can be interpreted by older browsers. 
 
 For defining a set of browsers we use [browserslist](https://github.com/browserslist/browserslist) and the list is defined in `ui.apps/package.json`. Our current browserslist query looks like this:
 ```
@@ -37,6 +37,8 @@ To simplify and unify our webpack configuration, all clientlibs should be struct
 | `/dist`| Transpiled JavaScript created by webpack |
 
 ## How To Use It
-In `ui.apps` call `npm install` to install all runtime and development dependencies. To generate the clientlibs, run `npm run webpack:build`. This will transpile the JavaScript files in the `/js` folders and generate an `index.js` including source maps in the `/dist` folders. In the clientlib definitions `js.txt` only reference files from `/dist` and `/lib` folders.
+Each component brings its own clientlib. In `ui.apps` call `npm install` to install all runtime and development dependencies. To generate the clientlibs, run `npm run webpack:build`. This will transpile the JavaScript files in the `/js` folders and generate an `index.js` including source maps in the `/dist` folders. In the clientlib definitions `js.txt` only reference files from `/dist` and `/lib` folders.
 
 Both operations are also executed as part of `mvn clean install`.
+
+The generated clientlibs of the components are not included and loaded directly. It is recommended to use a container clientlib and embed the component clientlib parts. Projects generated with the archetype already include this.
