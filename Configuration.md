@@ -4,28 +4,36 @@ The AEM CIF Core Components connect to a Magento via GraphQL that has to be conf
 
 1. Configure the generic GraphQL instance
 
-   - Go to http://localhost:4502/system/console/configMgr
-   - Look for _CIF GraphQL Client Configuration Factory_
-   - Create a child configuration
-     - Keep the `default` service identifier or set something custom. Make sure to use the same value in step 2) below.
-     - For `GraphQL Service URL` enter the URL of your Magento GraphQL endpoint (usually `https://hostname/graphql`)
-     - With `Default HTTP method` you can define whether the underlying HTTP client will send GET or POST requests. Starting with version 2.3.2, Magento supports and can cache some GraphQL queries when using GET. The default method can be overriden in the Sling models, and GraphQL mutations should always be sent with POST requests.
-     - If you use this project together with the [AEM Commerce connector for Magento](https://github.com/adobe/commerce-cif-connector) this has to be configured only once.
+    - Go to http://localhost:4502/system/console/configMgr
+    - Look for _CIF GraphQL Client Configuration Factory_
+    - Create a child configuration
+        - Keep the `default` service identifier or set something custom. Make sure to use the same value in step 2) below.
+        - For `GraphQL Service URL` enter the URL of your Magento GraphQL endpoint (usually `https://hostname/graphql`)
+        - With `Default HTTP method` you can define whether the underlying HTTP client will send GET or POST requests. Starting with version 2.3.2, Magento supports and can cache some GraphQL queries when using GET. The default method can be overriden in the Sling models, and GraphQL mutations should always be sent with POST requests.
+        - If you use this project together with the [AEM Commerce connector for Magento](https://github.com/adobe/commerce-cif-connector) this has to be configured only once.
 
-2. Link your AEM site with the GraphQL client instance
+2. Create a cloud service configuration for Magento
 
-   - Go to http://localhost:4502/crx/de/index.jsp
-   - Navigate to the page root node e.g. /content/venia/jcr:content for the Venia sample page
-   - Add a property `cq:graphqlClient` with the value of the service identifier of step 1
-   - You can also add a property `cq:magentoStore` with the code of your Magento store view if it's not "default"
+    The connection to your Magento instance is using the Sling Context-Aware configuration mechanism. You can read the [official documentation](https://sling.apache.org/documentation/bundles/context-aware-configuration/context-aware-configuration.html) for more details
 
-3. Assign the Magento root category to your website
+    - In AEM go to Tools -> General -> Configuration Browser (or http://localhost:4502/libs/granite/configurations/content/view.html/conf)
+    - Create a configuration
+        - Give it any name you wish
+        - Check the Cloud Configurations capability (this is essential since the connector configuration will make use of this capability)
+    - Go to - In AEM go to Tools -> General -> Configuration Browser (or http://localhost:4502/libs/granite/configurations/content/view.html/conf)
+    - You'll find the configuration created in the previous step there. Click on it and click 'Create configuration'
+    - All the fields are required:
+        - For `Commerce provider` choose `magento-graphql`
+        - For `Root category id` enter the ID of the Magento root category you want to define as the root
+        - For `Magento store view` enter the code of the Magento store view that you want to use
+        - For `Catalog identifier` select the ID of the connector instance you created in the previous step
+        - For `Graphql client` select the GraphQL client you created at step 1
 
-   - Go to AEM Sites console http://localhost:4502/sites.html/
-   - Navigate to the catalog page with your site structure e.g. /content/venia/us/en/products for the Venia sample page
-   - Select the catalog page and open page properties
-   - Select the Commerce tab
-   - Enter the root category id of your Magento catalog the site should be assigned or use the category picker select any other category
+3. Link your AEM site with the GraphQL client instance
+
+    - In the Sites console, navigate to your website's root page.
+    - Open the page properties and go to the `Advanced` tab.
+    - In the `Configuration` section select the configuration you created at step 2
 
 ## Multi store / site configuration
 
@@ -35,13 +43,23 @@ The AEM CIF Core Components can be used on multiple AEM site structures and the 
 
 2. Configure base AEM CIF Core Components connection to a Magento as described above
 
-3. Assign the Magento store (view) code to an AEM site
+3. Create a child configuration following these steps:
 
-   - Go to AEM Sites console http://localhost:4502/sites.html/
-   - Navigate to the region or language root of your site structure e.g. /content/venia/us _or_  /content/venia/us/en for the Venia sample page
-   - Select the page and open page properties
-   - Select the Commerce tab
-   - Enter the Magento store view code of your Magento store (get it from the Magento Merchant UI) the site should be assigned
+    - In AEM go to Tools -> General -> Configuration Browser (or http://localhost:4502/libs/granite/configurations/content/view.html/conf)
+    - Select the base configuration you created
+    - Create a new configuration using the steps described at point 2 above
+
+    This new configuration will be created as a child configuration of the base one. You can now go to Tools -> General -> Configuration Browser (or http://localhost:4502/libs/granite/configurations/content/view.html/conf) and create the configuration settings.
+
+4. Assign the child configuration to an AEM site
+
+    - Go to AEM Sites console http://localhost:4502/sites.html/
+    - Navigate to the region or language root of your site structure e.g. /content/venia/us _or_ /content/venia/us/en for the Venia sample page
+    - Select the page and open page properties
+    - Select the Advanced tab
+    - In the `Configuration` section select the configuration you created at step 2
+
+More details
 
 This config is inherit to sub pages and might be overwritten at sub page level. Repeat step 3 for every AEM page you would like to assign to a dedicated store view.
 
@@ -65,8 +83,10 @@ Our components sanitize HTML that is retrieved via GraphQL to prevent cross-site
 This is done using `XSSAPI` provided by Apache Sling which needs to be configured according to your needs if you want to use
 extensive HTML in your product descriptions. You can find more details at https://helpx.adobe.com/experience-manager/6-5/sites/developing/using/security.html.
 
-Every time the XSS library filters forbidden syntax from your product description, it will post an *INFO* log message similar to:
+Every time the XSS library filters forbidden syntax from your product description, it will post an _INFO_ log message similar to:
+
 ```
 *INFO* GET /content/venia/us/en/products/product-page.sku.html HTTP/1.1 org.apache.sling.xss.impl.HtmlToHtmlContentContext AntiSamy warning: The div tag had a style attribute, "border&#45;bottom&#45;right&#45;radius", that could not be allowed for security reasons.
 ```
-To prevent those log messages either allow the filtered syntax in your AntiSamy configuration, remove it from your product description or raise the log level above *INFO*.
+
+To prevent those log messages either allow the filtered syntax in your AntiSamy configuration, remove it from your product description or raise the log level above _INFO_.
