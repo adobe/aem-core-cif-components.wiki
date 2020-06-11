@@ -83,22 +83,24 @@ Dedicated product pages have to be created as subpages of the main default produ
 
 Starting with version > `0.10.0`, we have introduced the `UrlProvider` OSGi service to configure and let users customise the URLs of product and category pages. You MUST configure an instance of that service in the OSGi console. Look for the "CIF URL Provider configuration" configuration, and configure the service as described below. Note that the sampledata folder in the AEM Archetype project provides [an example configuration](https://github.com/adobe/aem-cif-project-archetype/blob/master/src/main/archetype/samplecontent/src/main/content/jcr_root/apps/__appsFolderName__/config/com.adobe.cq.commerce.core.components.internal.services.UrlProviderImpl.config) for this service.
 
+With version > `1.0.0`, the URL templates variables can either be declared as `${var}` or `{{var}}`. Projects deployed on AEM as a Cloud Service must use the new `{{var}}` format.
+
 ### Product page URL template
 
 This configures the URLs of the product pages with the following properties:
-* **Product URL template**: defines the format of URLs with a set of placeholders. The default value is `${page}.${url_key}.html#${variant_sku}`, which ends up generating URLs like for example `/content/venia/us/en/products/product-page.chaz-kangeroo-hoodie.html#MH01-M-Orange` where
-  * `${page}` was replaced by `/content/venia/us/en/products/product-page`
-  * `${url_key}` was replaced by Magento's `url_key` property of the product, here `chaz-kangeroo-hoodie`
-  * `${variant_sku}` was replaced by the currently selected variant, here `MH01-M-Orange`
+* **Product URL template**: defines the format of URLs with a set of placeholders. The default value is `{{page}}.{{url_key}}.html#{{variant_sku}}`, which ends up generating URLs like for example `/content/venia/us/en/products/product-page.chaz-kangeroo-hoodie.html#MH01-M-Orange` where
+  * `{{page}}` was replaced by `/content/venia/us/en/products/product-page`
+  * `{{url_key}}` was replaced by Magento's `url_key` property of the product, here `chaz-kangeroo-hoodie`
+  * `{{variant_sku}}` was replaced by the currently selected variant, here `MH01-M-Orange`
 * **Product identifier location**: defines the location of the identifier that will be used to fetch the product data. The default value is `SELECTOR`, the other possible value is `SUFFIX`. With the previous example URL, this means the identifier `chaz-kangeroo-hoodie` will be used to fetch the product data.
 * **Product identifier type**: defines the type of the identifier to be used when fetching the product data. The default value is `URL_KEY`, the other possible value is `SKU`. With the previous example URL, this means that the product data will be fetched with a Magento GraphQL filter like `filter:{url_key:{eq:"chaz-kangeroo-hoodie"}}`.
 
 ### Category page URL template
 
 This configures the URLs of the category pages with the following properties:
-* **Category URL template**: defines the format of URLs with a set of placeholders. The default value is `${page}.${id}.html`, which ends up generating URLs like for example `/content/venia/us/en/products/category-page.3.html` where
-  * `${page}` was replaced by `/content/venia/us/en/products/category-page`
-  * `${id}` was replaced by Magento's `id` property of the category, here `3`
+* **Category URL template**: defines the format of URLs with a set of placeholders. The default value is `{{page}}.{{id}}.html`, which ends up generating URLs like for example `/content/venia/us/en/products/category-page.3.html` where
+  * `{{page}}` was replaced by `/content/venia/us/en/products/category-page`
+  * `{{id}}` was replaced by Magento's `id` property of the category, here `3`
 * **Category identifier location**: defines the location of the identifier that will be used to fetch the product data. The default value is `SELECTOR`, the other possible value is `SUFFIX`. With the previous example URL, this means the identifier `3` will be used to fetch the product data.
 * **Category identifier type**: defines the type of the identifier to be used when fetching the product data. The default value and currently only supported value is `ID`. With the previous example URL, this means that the category data will be fetched with a Magento GraphQL filter like `category(id:3)`.
 
@@ -109,6 +111,8 @@ It is also possible to replace the `UrlProvider` service with a completely custo
 ### Using Sling Mappings
 
 In addition to the `UrlProvider`, it is also possible to configure [Sling Mappings](https://sling.apache.org/documentation/the-sling-engine/mappings-for-resource-resolution.html) in order to rewrite and process URLs. The AEM Archetype project also provides [an example configuration](https://github.com/adobe/aem-cif-project-archetype/tree/master/src/main/archetype/samplecontent/src/main/content/jcr_root/etc/map.publish) to configure some Sling Mappings for port 4503 (publish) and 80 (dispatcher). To activate the mappings, simply rename the folder to `/etc/map`, and set the port number(s) to match your AEM instance. 
+
+Note that the Sling Mappings examples of the sample content assume that the category URL template is defined on the AEM publish instance as `{{page}}.{{id}}.html/{{url_path}}`. The suffix `/{{url_path}}` also works on an author instance except in the "Preview" feature in the AEM editor.
 
 ## Sanitizing Product Description HTML
 
