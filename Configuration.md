@@ -147,3 +147,15 @@ When configuring caching for components, the cache name must be the name of the 
 when considering the `Venia` sample data of the CIF archetype. Note the use of the component proxy name `venia/components/structure/navigation`, and **not** the name of the CIF navigation component (`core/cif/components/structure/navigation/v1/navigation`).
 
 Caching for other components should be defined on a project basis, usually in coordination with caching configured at the Dispatcher level. Remember that there isn't any cache invalidation, so caching duration should be carefully set. There isn't any "one size fits all" values that would match all possible projects and use cases. Make sure that you define a caching strategy at the project level that best matches the requirements of your project.
+
+## Dispatcher caching recommendations
+
+Caching in the [AEM Dispatcher](https://docs.adobe.com/content/help/en/experience-manager-dispatcher/using/dispatcher.html) usually relies on invalidation techniques that ensure that any content changed in AEM is properly updated in the Dispatcher. This is a core feature of the AEM Dispatcher caching strategy.
+
+In addition to "pure" CMS content, with CIF a page can typically display commerce data that is dynamically fetched from Magento via GraphQL. While the page structure itself might never change, the commerce content might change, for example if some product data (name, price, etc) changes in Magento. However there isn't yet any support in Magento and AEM to ensure that AEM pages containing dynamic commerce data will be updated in the AEM Dispatcher upon changes in Magento.
+
+To make sure that CIF pages can be cached for a limited amount of time in the AEM dispatcher, we hence recommend the use of [Time Based Cache Invalidation](https://docs.adobe.com/content/help/en/experience-manager-dispatcher/using/configuring/dispatcher-configuration.html#configuring-time-based-cache-invalidation-enablettl) (also known as TTL-based caching) when caching CIF pages in the AEM Dispatcher. This feature is configured in AEM with the extra [ACS AEM Commons](https://adobe-consulting-services.github.io/acs-aem-commons/) package.
+
+With TTL-based caching, a developer typically defines one or multiple caching durations for selected AEM pages. This ensures that CIF pages are only cached in the AEM dispatcher up to the configured duration, and that the content will be frequently updated. We do not recommend any caching duration, this is of course business specific, and must be a trade-off between the performance gain of caching vs. the maximum acceptable duration during which stale data can be displayed.
+
+Note that while server-side data may be cached by the AEM dispatcher, some CIF components like the `product`, `productlist`, and `searchresults` components typically always refetch products prices in a client-side browser request when the page is loaded. This ensures that crucial dynamic content is always refetched on page load.
