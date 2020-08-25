@@ -27,7 +27,13 @@ The AEM CIF Core Components connect to a Magento via GraphQL that has to be conf
         - For `Commerce provider` choose `magento-graphql`
         - For `Root category id` enter the ID of the Magento root category you want to define as the root
         - For `Magento store view` enter the code of the Magento store view that you want to use
-        - For `Magento Endpoint (client-side)` enter `/magento/graphql` if you did not change the default Dispatcher config. This value must be in sync with the rewriting configured for https://github.com/adobe/aem-core-cif-components/tree/master/dispatcher
+        - `Magento Endpoint (client-side)`
+            - For AEMaaCS installations this defaults to `/api/graphql` and should not be changed.
+            - For AEM on-prem installations that use the sample [dispatcher configuration](https://github.com/adobe/aem-core-cif-components/tree/master/dispatcher), the value should be `/magento/graphql`.
+            - For local development, you can start a proxy using the following command and set the value to `http://localhost:3002/graphql.
+            ```
+            npx local-cors-proxy --proxyUrl https://my.magento.cloud --port 3002 --proxyPartial ''
+            ```
         - For `Catalog identifier` select the ID of the connector instance you created in the previous step
         - For `Graphql client` select the GraphQL client you created at step 1
 
