@@ -12,9 +12,9 @@ We recommend that you at least configure some caching for the OSGi service that 
 
 When configuring caching for components, the cache name must be the name of the **proxy** components that you define in your project and **not** the name of the CIF components directly. We for example recommend that you set some caching for the navigation component because it sends the same GraphQL query on all pages. In this case, the cache entry would be typically set to:
 
-`venia/components/structure/navigation:true:10:600`
+`venia/components/commerce/navigation:true:10:600`
 
-when considering the `Venia` sample data of the CIF archetype. Note the use of the component proxy name `venia/components/structure/navigation`, and **not** the name of the CIF navigation component (`core/cif/components/structure/navigation/v1/navigation`).
+when considering the [Venia demo](https://github.com/adobe/aem-cif-guides-venia). Note the use of the component proxy name `venia/components/commerce/navigation`, and **not** the name of the CIF navigation component (`core/cif/components/structure/navigation/v1/navigation`).
 
 Caching for other components should be defined on a project basis, usually in coordination with caching configured at the Dispatcher level. Remember that there isn't any cache invalidation, so caching duration should be carefully set. There isn't any "one size fits all" values that would match all possible projects and use cases. Make sure that you define a caching strategy at the project level that best matches the requirements of your project.
 
