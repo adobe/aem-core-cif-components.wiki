@@ -2,7 +2,7 @@
 
 ## E-Mail Template
 
-1. Create new E-Mail template at *Marketing -> Communications -> Email Templates*. You can use the sample values below.
+1. Create new E-Mail template at *Marketing -> Communications -> Email Templates*. You can use the sample values below. Make sure the password reset link includes the full path to the password reset page of your AEM publish instance.
 
     **Name:** `Forgot Password (CIF)`
 
