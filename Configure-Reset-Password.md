@@ -33,4 +33,4 @@
     {{template config_path="design/email/footer_template"}}
     ```
 
-2. Go to *Stores -> Settings -> Configuration -> Customers -> Customer Configuration -> Password Options* and select the newly created template in the "Forgot Email Template" field.
+2. Go to *Stores -> Settings -> Configuration -> Customers -> Customer Configuration -> Password Options* and select the newly created template in the "Forgot Email Template" field. Additionally, you might want to set "Password Reset Protection Type" to "None".
