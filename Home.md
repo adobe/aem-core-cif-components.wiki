@@ -12,6 +12,7 @@
 - [Multi catalog template pages setup](configuration#multi-catalog-page-template-configuration)
 - [Braintree Payment Provider](Braintree-Payment-Provider)
 - [Caching](caching)
+- [Configure Reset Password](Configure-Reset-Password)
 
 ## Development & Contribution
 
