@@ -1,3 +1,5 @@
+*This feature is available starting with Magento 2.4.0.*
+
 ## E-Mail Template
 
 1. Create new E-Mail template at *Marketing -> Communications -> Email Templates*. You can use the sample values below.
