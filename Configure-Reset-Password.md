@@ -22,7 +22,7 @@
                 <table class="inner-wrapper" border="0" cellspacing="0" cellpadding="0" align="center">
                     <tr>
                         <td align="center">
-                            <a href="http://localhost:4502/content/venia/us/en/my-account/reset-password.html?token={{var customer.rp_token}}" target="_blank">{{trans "Set a New Password"}}</a>
+                            <a href="http://localhost:4502/content/venia/us/en/reset-password.html?token={{var customer.rp_token}}" target="_blank">{{trans "Set a New Password"}}</a>
                         </td>
                     </tr>
                 </table>
